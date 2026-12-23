@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="About Shashankamouli — background, research interests, and approach.">
+  <title>About — Shashankamouli</title>
+
+  <!-- Inter is the only external resource; the site itself has no runtime dependencies. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Flexoki by Steph Ango — MIT licensed. */
+    :root {
+      color-scheme: light;
+      --page: #fffcf0;
+      --page-secondary: #f2f0e5;
+      --ink: #100f0f;
+      --muted: #6f6e69;
+      --faint: #b7b5ac;
+      --line: #e6e4d9;
+      --line-hover: #dad8ce;
+      --link: #24837b;
+      --accent: #24837b;
+      --accent-soft: #ddf1e4;
+      --focus: #24837b;
+      --selection: #ddf1e4;
+      --sidebar-width: 220px;
+      --content-width: 660px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --page: #100f0f;
+        --page-secondary: #1c1b1a;
+        --ink: #cecdc3;
+        --muted: #878580;
+        --faint: #575653;
+        --line: #282726;
+        --line-hover: #343331;
+        --link: #3aa99f;
+        --accent: #3aa99f;
+        --accent-soft: #101f1d;
+        --focus: #3aa99f;
+        --selection: #101f1d;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #100f0f;
+      --page-secondary: #1c1b1a;
+      --ink: #cecdc3;
+      --muted: #878580;
+      --faint: #575653;
+      --line: #282726;
+      --line-hover: #343331;
+      --link: #3aa99f;
+      --accent: #3aa99f;
+      --accent-soft: #101f1d;
+      --focus: #3aa99f;
+      --selection: #101f1d;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #fffcf0;
+      --page-secondary: #f2f0e5;
+      --ink: #100f0f;
+      --muted: #6f6e69;
+      --faint: #b7b5ac;
+      --line: #e6e4d9;
+      --line-hover: #dad8ce;
+      --link: #24837b;
+      --accent: #24837b;
+      --accent-soft: #ddf1e4;
+      --focus: #24837b;
+      --selection: #ddf1e4;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: var(--page);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    ::selection { background: var(--selection); }
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+    .site-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, var(--content-width));
+      column-gap: clamp(64px, 11vw, 170px);
+      width: min(100% - 80px, 1120px);
+      margin: 0 auto;
+      padding: 76px 0 64px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 64px;
+      align-self: start;
+      min-height: 260px;
+    }
+
+    .site-name {
+      display: inline-block;
+      margin: 0 0 34px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 550;
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .navigation {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .navigation a {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      text-decoration: none;
+      transition: color 120ms ease;
+    }
+
+    .navigation a:hover { color: var(--accent); }
+    .navigation a[aria-current="page"] {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .sidebar-bottom {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 42px;
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover { color: var(--accent); }
+    .theme-toggle .toggle-state { color: var(--accent); }
+
+    main {
+      width: 100%;
+      max-width: var(--content-width);
+      padding-top: 1px;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: clamp(27px, 3.2vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.065em;
+      line-height: 1.2;
+    }
+
+    .intro {
+      max-width: 590px;
+      margin: 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.85;
+      letter-spacing: -0.018em;
+    }
+
+    .intro a { text-decoration-color: var(--accent); }
+
+    .about-section {
+      margin-top: 46px;
+      max-width: 590px;
+    }
+
+    .about-section h2 {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 550;
+      letter-spacing: 0.015em;
+      line-height: 1.6;
+    }
+
+    .about-section p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.85;
+      letter-spacing: -0.012em;
+    }
+
+    .quiet-note {
+      margin-top: 58px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 92px;
+      color: var(--faint);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      .site-shell {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 58px;
+        width: min(100% - 48px, 600px);
+        padding-top: 38px;
+      }
+      .sidebar { position: static; min-height: 0; }
+      .site-name { margin-bottom: 20px; }
+      .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        column-gap: 20px;
+        row-gap: 3px;
+      }
+      .sidebar-bottom { margin-top: 20px; }
+      h1 { margin-bottom: 22px; }
+      .about-section { margin-top: 36px; }
+      .quiet-note { margin-top: 44px; }
+      footer { margin-top: 68px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <aside class="sidebar" aria-label="Site navigation">
+      <a class="site-name" href="index.html">Shashankamouli</a>
+
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="resume.html">Resume</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change colour theme">
+          Theme: <span class="toggle-state" id="theme-label">System</span>
+        </button>
+      </div>
+    </aside>
+
+    <main id="main-content">
+      <h1>About</h1>
+
+      <p class="intro">
+        I am an architect and researcher working at the intersection of
+        architectural history and urban studies. I am interested in how the
+        built environment is shaped, experienced, remembered and contested.
+      </p>
+
+      <section class="about-section" aria-labelledby="background-heading">
+        <h2 id="background-heading">Background</h2>
+        <p>
+          I studied architecture before completing a master's degree in
+          Architectural History and Research at CEPT University. My academic
+          and professional experiences have shaped an interest in looking
+          beyond buildings themselves, towards the social, cultural and
+          historical conditions that produce them.
+        </p>
+      </section>
+
+      <section class="about-section" aria-labelledby="interests-heading">
+        <h2 id="interests-heading">Research interests</h2>
+        <p>
+          My interests include architectural and urban histories, the everyday
+          life of cities, domestic space, and the ways in which space is
+          gendered. I am particularly drawn to questions that bring together
+          archival research, close reading, and the study of the built
+          environment.
+        </p>
+      </section>
+
+      <section class="about-section" aria-labelledby="approach-heading">
+        <h2 id="approach-heading">Approach</h2>
+        <p>
+          I enjoy research that moves between historical material and present-day
+          spaces: reading, writing, examining archives, and paying attention to
+          the details of the places around us. I see architecture not only as a
+          professional practice, but also as a way of asking questions about
+          society, memory and everyday life.
+        </p>
+      </section>
+
+    <!--
+      <p class="quiet-note">
+        This page is a work in progress. The text will be revised as the site
+        takes shape.
+      </p>
+    -->
+
+      <footer>
+        <span>© <span id="year">2026</span> Shashankamouli</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      const label = document.getElementById('theme-label');
+      const preferenceKey = 'personal-site-theme';
+      const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function getSavedPreference() {
+        try { return localStorage.getItem(preferenceKey); }
+        catch (_) { return null; }
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'light' || theme === 'dark') {
+          root.dataset.theme = theme;
+        } else {
+          delete root.dataset.theme;
+        }
+        label.textContent = theme === 'light' || theme === 'dark' ? theme[0].toUpperCase() + theme.slice(1) : 'System';
+        button.setAttribute('aria-label', 'Colour theme: ' + label.textContent + '. Activate to change.');
+      }
+
+      let preference = getSavedPreference();
+      if (!['light', 'dark'].includes(preference)) preference = 'system';
+      applyTheme(preference);
+
+      button.addEventListener('click', () => {
+        preference = preference === 'system' ? (systemPreference.matches ? 'light' : 'dark')
+          : preference === 'light' ? 'dark' : 'system';
+        try {
+          if (preference === 'system') localStorage.removeItem(preferenceKey);
+          else localStorage.setItem(preferenceKey, preference);
+        } catch (_) { /* Theme switching still works for this page without storage. */ }
+        applyTheme(preference);
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
